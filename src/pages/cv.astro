@@ -1,0 +1,20 @@
+---
+import CV from "../layouts/CV.astro";
+
+const cvFile = await import("../content/cv.md");
+const { Content, frontmatter } = cvFile;
+---
+
+<CV
+  title={frontmatter.title}
+  subtitle={frontmatter.subtitle}
+  location={frontmatter.location}
+  email={frontmatter.email}
+  phone={frontmatter.phone}
+  linkedin={frontmatter.linkedin}
+  github={frontmatter.github}
+  website={frontmatter.website}
+  lastUpdated={new Date(frontmatter.lastUpdated)}
+>
+  <Content />
+</CV>
