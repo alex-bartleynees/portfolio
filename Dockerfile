@@ -10,7 +10,7 @@ RUN npm ci
 COPY . /app
 RUN npm run build
 
-FROM node:lts-alpine
+FROM mcr.microsoft.com/playwright:v1.58.0-noble
 WORKDIR /app
 ENV HOST=0.0.0.0
 ENV PORT=4321
