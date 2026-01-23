@@ -12,7 +12,6 @@ export default defineConfig({
   prefetch: true,
   site: "https://alexbartleynees.com",
   base: "/",
-  output: "hybrid",
   adapter: node({
     mode: "server",
   }),

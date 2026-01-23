@@ -11,22 +11,24 @@
     "sync": "astro sync"
   },
   "dependencies": {
-    "@astrojs/mdx": "^2.0.3",
-    "@astrojs/node": "^8.3.4",
-    "@astrojs/rss": "^4.0.1",
-    "@astrojs/sitemap": "^3.0.4",
+    "@astrojs/check": "^0.9.6",
+    "@astrojs/mdx": "^4.3.13",
+    "@astrojs/node": "^9.5.2",
+    "@astrojs/rss": "^4.0.15",
+    "@astrojs/sitemap": "^3.7.0",
     "@opentelemetry/api": "^1.9.0",
     "@opentelemetry/auto-instrumentations-node": "^0.56.0",
     "@opentelemetry/sdk-metrics": "^1.30.1",
     "@opentelemetry/sdk-node": "^0.57.1",
     "@opentelemetry/sdk-trace-node": "^1.30.1",
-    "astro": "^4.16.14",
+    "astro": "^5.16.14",
     "astro-compress": "^2.3.5",
     "astro-google-fonts-optimizer": "^0.2.2",
     "compression": "^1.7.5",
     "express": "^4.21.1",
     "prom-client": "^11.5.3",
     "sass": "^1.69.7",
-    "sharp": "^0.33.0"
+    "sharp": "^0.33.0",
+    "typescript": "^5.9.3"
   }
 }
