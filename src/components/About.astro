@@ -1,6 +1,6 @@
 ---
-import {Image} from 'astro:assets'
-import portraitImage from "../images/portrait.jpg"
+import { Image } from "astro:assets";
+import portraitImage from "../images/portrait.jpg";
 ---
 
 <section class="about" id="aboutme">
@@ -8,14 +8,19 @@ import portraitImage from "../images/portrait.jpg"
     <h3 class="heading-tertiary">About</h3>
     <p class="paragraph paragraph padding-top-2">
       I'm a software developer with skills in HTML, CSS, Javascript,
-      React/Redux, Angular, Express.js, Node.js, C#, .NET, Docker, Open Telemetry and Kubernetes and take pride and pleasure in
-      crafting beautiful code.
+      React/Redux, Angular, Express.js, Node.js, C#, .NET, Docker, Open
+      Telemetry and Kubernetes and take pride and pleasure in crafting beautiful
+      code.
     </p>
   </div>
   <div class="row">
     <div class="col-1-of-2">
       <div class="about__photo">
-        <Image class="about__img" src={portraitImage} alt="A portrait of Alex Bartley Nees" />
+        <Image
+          class="about__img"
+          src={portraitImage}
+          alt="A portrait of Alex Bartley Nees"
+        />
       </div>
     </div>
     <div class="col-1-of-2">
@@ -31,10 +36,7 @@ import portraitImage from "../images/portrait.jpg"
         </p>
 
         <p class="paragraph">
-          <a
-            class="link underline"
-            href="/cv/">Resume</a
-          >
+          <a class="link underline" href="/cv/">CV</a>
         </p>
       </div>
     </div>
