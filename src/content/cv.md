@@ -29,25 +29,27 @@ Talented and passionate software engineer who takes pride and pleasure in crafti
 
 - Built and maintained .NET microservices
 - Developed REST APIs with focus on performance and reliability
-- Worked on performance optimization initiatives across multiple services
+- Worked on performance optimisation initiatives across multiple services
+- Automated infrastructure provisioning and deployment processes using Pulumi and GitHub Actions
 
 **DevOps & Infrastructure**
 
 - Implemented OpenTelemetry instrumentation across Angular frontend and microservices for distributed tracing and observability
 - Configured Azure Application Insights, Workbooks, and KQL queries for comprehensive monitoring
-- Optimized GitHub Actions CI/CD workflows for automated testing and deployment
+- Build and optimised GitHub Actions CI/CD workflows for automated testing and deployment
 - Deployed applications to Azure Kubernetes Service using Helm Charts
+- Managed Azure infrastructure as code using Pulumi, including deploying open source Pact Broker to Azure Container Apps and provisioning databases
 - Managed release cycles with emphasis on reliability and testing
 
 **Testing & Quality**
 
 - Implemented Pact contract testing framework for consumer and provider verification
-- Developed integration testing strategies using Docker
+- Developed integration testing strategies using Docker for reliable, repeatable test environments
 - Established comprehensive testing practices across front-end and back-end services
 
 **Azure Technologies**
 
-- Hands-on experience with Azure Front Door, App Configuration, Container Apps, Azure Kubernetes Service, Azure Functions, Application Insights, and monitoring solutions
+- Hands-on experience with Azure Front Door, App Configuration, Container Apps, Azure Kubernetes Service, Azure Functions, SQL Database, Storage Accounts, Application Insights, and monitoring solutions
 - Proficient in Azure cloud architecture and infrastructure as code practices
 
 ### Kereru Brewing Company
@@ -72,7 +74,7 @@ Talented and passionate software engineer who takes pride and pleasure in crafti
 - Implemented secure authentication patterns using httpOnly cookies in personal web applications
 - Implemented observability and monitoring solutions using open-source tools
 - Experimented with cloud-native technologies and infrastructure automation
-- Hands-on experience with Linux system administration and container orchestration
+- Hands-on experience with "you build it, you run it" operational practices and container orchestration
 
 ## Education
 
@@ -121,7 +123,7 @@ SQL Server, PostgreSQL, SQLite3
 
 ### DevOps & Observability
 
-CI/CD pipelines, GitOps (ArgoCD), container orchestration, distributed tracing, monitoring and alerting, infrastructure as code
+CI/CD pipelines, GitOps (ArgoCD), container orchestration, distributed tracing, monitoring and alerting, Infrastructure as Code (Pulumi)
 
 ### Testing
 
