@@ -7,7 +7,7 @@ phone: "0278193553"
 linkedin: "linkedin.com/in/alex-bartley-nees"
 github: "github.com/alex-bartleynees"
 website: "alexbartleynees.com"
-lastUpdated: 2026-01-23
+lastUpdated: 2026-01-24
 ---
 
 Talented and passionate software engineer who takes pride and pleasure in crafting beautiful code and learning new skills. 4 years of experience in full-stack software development with expertise in cloud-native architectures, microservices, and observability. Love the feeling of building an application with a team and seeing users get value from it.
