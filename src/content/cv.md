@@ -67,6 +67,7 @@ Talented and passionate software engineer who takes pride and pleasure in crafti
 **Ongoing**
 
 - Self-hosted Kubernetes cluster on Rocky Linux for containerized application deployment
+- Implemented GitOps workflows using ArgoCD for declarative application deployment
 - NixOS-based media server demonstrating expertise in declarative system configuration
 - Implemented secure authentication patterns using httpOnly cookies in personal web applications
 - Implemented observability and monitoring solutions using open-source tools
@@ -120,7 +121,7 @@ SQL Server, PostgreSQL, SQLite3
 
 ### DevOps & Observability
 
-CI/CD pipelines, container orchestration, distributed tracing, monitoring and alerting, infrastructure as code
+CI/CD pipelines, GitOps (ArgoCD), container orchestration, distributed tracing, monitoring and alerting, infrastructure as code
 
 ### Testing
 
