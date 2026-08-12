@@ -2,7 +2,9 @@
 import { getCollection } from "astro:content";
 import Card from "./Card.astro";
 
-const projects = await getCollection("project");
+const projects = (await getCollection("project")).sort(
+  (a, b) => (a.data.order ?? 999) - (b.data.order ?? 999)
+);
 const groupedProjects = projects?.reduce(
   (acc, item) => {
     if (acc[acc.length - 1].length >= 3) {
@@ -25,6 +27,7 @@ const groupedProjects = projects?.reduce(
               title={project.data.title}
               imageUrl={`url(${project.data.heroImage})`}
               link={project.data.link}
+              repositories={project.data.repositories}
               data={project}
             />
           </div>

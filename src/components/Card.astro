@@ -1,19 +1,44 @@
 ---
 import { render } from "astro:content";
-const { title, link, imageUrl, data } = Astro.props;
+const { title, link, imageUrl, repositories, data } = Astro.props;
 const { Content } = await render(data);
 ---
 
-<article class="card animation-card" id={data.id}>
-  <div class="card__picture card__picture">&nbsp;</div>
+<article
+  class:list={["card", "animation-card", { "card--has-sources": repositories?.length > 0 }]}
+  id={data.id}
+>
+  <div class="card__picture">&nbsp;</div>
   <h2 class="card__heading">
-    <a href={link}
-      ><span class="card__heading-span card__heading-span">{title}</span>
+    <a href={link} aria-label={`Open ${title}`}>
+      <span class="card__heading-span">{title}</span>
     </a>
   </h2>
   <div class="card__details">
     <Content />
   </div>
+  {
+    repositories?.length > 0 && (
+      <details class="card__sources">
+        <summary>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="m8.7 16.6-4.6-4.6 4.6-4.6 1.4 1.4L6.9 12l3.2 3.2-1.4 1.4Zm6.6 0-1.4-1.4 3.2-3.2-3.2-3.2 1.4-1.4 4.6 4.6-4.6 4.6Z" />
+          </svg>
+          <span>Source repos</span>
+          <span class="card__source-count">{repositories.length}</span>
+          <span class="card__source-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="card__source-links">
+          {repositories.map((repository) => (
+            <a href={repository.url} target="_blank" rel="noreferrer">
+              <span>{repository.label}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      </details>
+    )
+  }
 </article>
 
 <style lang="scss" define:vars={{ imageUrl }}>
@@ -21,94 +46,195 @@ const { Content } = await render(data);
 
   .card {
     position: relative;
-    height: 52rem;
+    height: 56rem;
     width: 100%;
     border-radius: 3px;
     box-shadow: $box-shadow-default;
     overflow: hidden;
     background-color: var(--color-surface-secondary);
+    transition: transform 0.2s ease;
 
     &:hover {
       transform: translateY(-5px);
     }
 
     &__picture {
-      background-size: cover;
       height: 23rem;
-      background-blend-mode: screen;
       border-top-left-radius: 3px;
       border-top-right-radius: 3px;
       background-image: var(--imageUrl);
+      background-size: cover;
     }
 
     &__heading {
-      font-size: 2.8rem;
-      font-weight: 300;
-      text-transform: uppercase;
-      text-align: right;
       position: absolute;
       top: 12rem;
       right: 2rem;
       width: 75%;
+      font-size: 2.8rem;
+      font-weight: 300;
+      text-align: right;
+      text-transform: uppercase;
       transition: transform 0.5s;
 
       &:hover {
         transform: translateY(-1rem);
       }
-      &:hover::after {
-        transform: translateY(1rem);
-      }
 
       a {
-        text-decoration: none;
         color: var(--color-surface-primary);
+        text-decoration: none;
       }
 
       &-span {
         padding: 1rem 1.5rem;
-        -webkit-box-decoration-break: clone;
-        box-decoration-break: clone;
-
         background-image: linear-gradient(
           to right bottom,
           rgba($color-primary-light, 0.85),
           rgba($color-primary-dark, 0.85)
         );
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
       }
     }
   }
 </style>
 
 <style lang="scss" is:global>
-.card {
-    transition: transform 0.2s ease;
-    &__details {
-      padding: 3rem;
+  .card__details {
+    padding: 3rem;
+    transition: opacity 0.15s ease;
 
-      ul {
-        list-style: none;
-        width: 80%;
-        margin: 0 auto;
+    ul {
+      width: 90%;
+      margin: 0 auto;
+      list-style: none;
+    }
 
-        li {
-          text-align: center;
-          font-size: 1.5rem;
-          padding: 1rem;
+    li {
+      padding: 1rem;
+      font-size: 1.5rem;
+      line-height: 1.45;
+      text-align: center;
 
-          &:not(:last-child) {
-            border-bottom: 1px solid var(--color-grey-light-2);
-          }
-        }
+      &:not(:last-child) {
+        border-bottom: 1px solid rgba(127, 127, 127, 0.22);
       }
+    }
   }
 
+  .card--has-sources .card__details {
+    padding-bottom: 7rem;
+  }
+
+  .card:has(.card__sources[open]) .card__details {
+    opacity: 0;
+  }
+
+  .card__sources {
+    position: absolute;
+    right: 2.4rem;
+    bottom: 2.4rem;
+    left: 2.4rem;
+    z-index: 2;
+
+    summary {
+      display: grid;
+      grid-template-columns: 1.7rem 1fr auto 1rem;
+      align-items: center;
+      gap: 0.8rem;
+      min-height: 4.4rem;
+      padding: 0 1.4rem;
+      border: 1px solid rgba(127, 127, 127, 0.3);
+      border-radius: 3px;
+      background: var(--color-bg);
+      color: var(--color-on-surface);
+      cursor: pointer;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.12rem;
+      text-transform: uppercase;
+      transition: border-color 0.2s ease, color 0.2s ease;
+
+      &::-webkit-details-marker { display: none; }
+      &::marker { content: ""; }
+
+      &:hover {
+        border-color: var(--color-primary-light);
+        color: var(--color-primary-light);
+      }
+
+      svg {
+        width: 1.7rem;
+        fill: currentColor;
+      }
+    }
+  }
+
+  .card__source-count {
+    display: grid;
+    width: 2.3rem;
+    height: 2.3rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-primary-light);
+    color: #fff;
+    font-size: 1.1rem;
+    letter-spacing: 0;
+  }
+
+  .card__source-chevron {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: rotate(45deg) translateY(-0.2rem);
+    transition: transform 0.2s ease;
+  }
+
+  .card__sources[open] .card__source-chevron {
+    transform: rotate(225deg) translate(-0.1rem, -0.1rem);
+  }
+
+  .card__source-links {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.8rem);
+    left: 0;
+    display: grid;
+    gap: 0.7rem;
+    padding: 1rem;
+    border: 1px solid rgba(127, 127, 127, 0.25);
+    border-radius: 3px;
+    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.16);
+    background: var(--color-bg);
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 3.8rem;
+      padding: 0 1.2rem;
+      border-left: 2px solid var(--color-primary-light);
+      background: var(--color-surface-secondary);
+      color: var(--color-on-surface);
+      font-size: 1.3rem;
+      text-decoration: none;
+      transition: padding-left 0.2s ease, color 0.2s ease;
+
+      &:hover {
+        padding-left: 1.6rem;
+        color: var(--color-primary-light);
+      }
+    }
   }
 
   .card:nth-child(1) { animation-delay: 0.1s; }
   .card:nth-child(2) { animation-delay: 0.3s; }
   .card:nth-child(3) { animation-delay: 0.5s; }
-  .card:nth-child(4) { animation-delay: 0.7s; }  
-  .card:nth-child(5) { animation-delay: 0.9s; }  
+  .card:nth-child(4) { animation-delay: 0.7s; }
+  .card:nth-child(5) { animation-delay: 0.9s; }
   .card:nth-child(6) { animation-delay: 1.1s; }
-
+  .card:nth-child(7) { animation-delay: 1.3s; }
+  .card:nth-child(8) { animation-delay: 1.5s; }
 </style>

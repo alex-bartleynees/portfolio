@@ -19,6 +19,15 @@ const projectCollection = defineCollection({
     title: z.string(),
     link: z.string(),
     heroImage: z.string(),
+    order: z.number().optional(),
+    repositories: z
+      .array(
+        z.object({
+          label: z.string(),
+          url: z.string().url(),
+        })
+      )
+      .optional(),
   }),
 });
 
