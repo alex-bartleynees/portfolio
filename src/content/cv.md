@@ -27,7 +27,7 @@ Software Engineer with 5+ years of full-stack experience delivering cloud-native
 - Implemented OpenTelemetry instrumentation across Angular and microservices; configured Azure Application Insights, Workbooks, and KQL queries for distributed tracing and operational monitoring.
 - Automated infrastructure provisioning and deployment using Pulumi, GitHub Actions, Helm, and Azure Kubernetes Service; deployed Pact Broker to Azure Container Apps and provisioned supporting databases.
 - Expanded quality practices through Pact consumer and provider contract testing, Docker-based integration testing, and a Vitest migration for frontend test infrastructure.
-- Authored the weekly-deployments proposal adopted team-wide, and coached engineers through 50+ code reviews across 9 repositories; maintained architecture, design-system, and engineering-practice documentation.
+- Authored the team-wide weekly-deployments proposal and 27 engineering documents; coached peers through 50+ code reviews across 9 repositories, covering architecture, Angular, design-system, and testing practices.
 
 **Technologies:** Angular, TypeScript, RxJS, .NET, Azure, AKS, Azure Functions, Azure Service Bus, Pulumi, GitHub Actions, Helm, OpenTelemetry, Application Insights, KQL, Pact, Vitest, Docker
 
