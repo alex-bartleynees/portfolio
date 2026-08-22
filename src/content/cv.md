@@ -21,7 +21,7 @@ Software Engineer with 5+ years of full-stack experience delivering cloud-native
 **Software Engineer** | Aug 2021 - Present
 
 - Architected and delivered the NZ Sales CMA PDF pipeline end to end: Angular templates, PDF-generation Azure Function on AKS, Azure Service Bus asynchronous processing, and frontend polling; delivered through 25+ pull requests across 7 repositories.
-- Led a phased Angular 13 to Angular 21 upgrade and standalone-component migration, moving application configuration from `app.module` to `app.config` and establishing modern Angular practices.
+- Led a phased Angular 13 to Angular 21 upgrade and standalone-component migration, establishing modern Angular practices.
 - Led development of the design-tokens NPM package using Style Dictionary and the Quantum Design System 2.0 migration, improving consistent branding and reusable UI foundations across products.
 - Built and maintained .NET microservices and REST APIs, with performance and reliability improvements across services.
 - Implemented OpenTelemetry instrumentation across Angular and microservices; configured Azure Application Insights, Workbooks, and KQL queries for distributed tracing and operational monitoring.
