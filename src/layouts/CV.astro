@@ -28,11 +28,6 @@ const {
 } = Astro.props;
 const description = `${title} - ${subtitle} | CV/Resume`;
 
-const nameParts = title.split(" ");
-const initials =
-  nameParts.length >= 2
-    ? `${nameParts[0][0]}${nameParts[nameParts.length - 1][0]}`
-    : nameParts[0].substring(0, 2);
 ---
 
 <html lang="en">
@@ -58,36 +53,9 @@ const initials =
       }
 
       .cv__header {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        gap: 2rem;
         margin-bottom: 2rem;
-
-        @include respond(phone) {
-          grid-template-columns: 1fr;
-          gap: 1.5rem;
-        }
       }
 
-      .cv__initials {
-        width: 3.3rem;
-        height: 3.3rem;
-        background-color: var(--cv-accent);
-        color: white;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.3rem;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        border-radius: 4px;
-
-        @include respond(phone) {
-          width: 3rem;
-          height: 3rem;
-          font-size: 1.2rem;
-        }
-      }
 
       .cv__header-content {
         display: flex;
@@ -338,15 +306,6 @@ const initials =
 
         .cv__header {
           margin-bottom: 8px !important;
-          gap: 10px !important;
-        }
-
-        .cv__initials {
-          width: 35px !important;
-          height: 35px !important;
-          font-size: 12px !important;
-          background-color: var(--cv-accent);
-          color: #fff;
         }
 
         .cv__title {
@@ -382,8 +341,8 @@ const initials =
           font-size: 11px !important;
           color: #333 !important;
           line-height: 1.5 !important;
-          margin: 1rem 2rem !important;
-          padding: 0 2rem !important;
+          margin: 0 !important;
+          padding: 0 !important;
 
           > p:first-child {
             font-size: 11px !important;
@@ -443,8 +402,7 @@ const initials =
     <Header />
     <main>
       <article class="cv">
-        <div class="cv__header">
-          <div class="cv__initials">{initials}</div>
+        <header class="cv__header">
           <div class="cv__header-content">
             <h1 class="cv__title">{title}</h1>
             <p class="cv__subtitle">{subtitle}</p>
@@ -492,11 +450,11 @@ const initials =
               </a>
             </div>
           </div>
-        </div>
+        </header>
 
-        <div class="cv__content">
+        <section class="cv__content" aria-label="Curriculum vitae">
           <slot />
-        </div>
+        </section>
 
         <p class="cv__updated">
           Last updated: {
