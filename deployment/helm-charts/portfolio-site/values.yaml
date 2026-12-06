@@ -76,6 +76,21 @@ ingress:
   #    hosts:
   #      - chart-example.local
 
+httpRoute:
+  enabled: true
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+  parentRefs:
+    - name: traefik
+      namespace: traefik
+      sectionName: https-portfolio
+    - name: traefik
+      namespace: traefik
+      sectionName: https-portfolio-www
+  hostnames:
+    - alexbartleynees.com
+    - www.alexbartleynees.com
+
 resources:
   {}
   # We usually recommend not to specify default resources and to leave this as a conscious
