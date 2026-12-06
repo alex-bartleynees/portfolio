@@ -44,9 +44,21 @@ export const totalViewsCounter = meter.createCounter("total_views", {
   description: "Total number of views across all pages",
 });
 
+const KNOWN_STATIC_PAGES = new Set(["/", "/cv"]);
+const BLOG_PATH_RE = /^\/blog\/[a-z0-9-]+$/;
+
+export const normalizePagePath = (pathname) => {
+  if (typeof pathname !== "string") return null;
+  const normalized = pathname.toLowerCase().replace(/\/+$/, "") || "/";
+  if (KNOWN_STATIC_PAGES.has(normalized) || BLOG_PATH_RE.test(normalized)) {
+    return normalized;
+  }
+  return null;
+};
+
 export const trackPageView = (pathname) => {
-  pageViewsCounter.add(1, {
-    page: pathname,
-  });
+  const page = normalizePagePath(pathname);
+  if (!page) return;
+  pageViewsCounter.add(1, { page });
   totalViewsCounter.add(1);
 };

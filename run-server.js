@@ -7,15 +7,14 @@ import { trackPageView } from "./instrumentation.js";
 export function app() {
   const server = express();
 
-  // Add tracking middleware
   server.use((req, res, next) => {
-    // Only track actual page views, not asset requests
-    if (
-      !req.path.match(
-        /\.(jpg|jpeg|webp|png|gif|ico|svg|woff|woff2|ttf|eot|css|js)$/,
-      )
-    ) {
-      trackPageView(req.path);
+    if (req.method === "GET") {
+      res.on("finish", () => {
+        const contentType = String(res.getHeader("Content-Type") || "");
+        if (res.statusCode === 200 && contentType.includes("text/html")) {
+          trackPageView(req.path);
+        }
+      });
     }
     next();
   });
